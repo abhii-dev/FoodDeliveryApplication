@@ -1,47 +1,60 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
-    
+
 <%@ page import="java.util.List, com.jdbc.model.RestaurantModel" %>
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
+<title>Foodie</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Foodie | Restaurants</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+:root{
+  --bg:#f4f5f7;
+  --card:#ffffff;
+  --primary:#dc2626;
+  --text:#111827;
+  --muted:#6b7280;
+  --rating:#16a34a;
+}
+
 *{
   margin:0;
   padding:0;
   box-sizing:border-box;
-  font-family:'Poppins',sans-serif;
+  font-family:'Inter',sans-serif;
 }
 
 body{
-  background:linear-gradient(180deg,#fafafa,#f1f1f1);
+  background:var(--bg);
+  color:var(--text);
 }
 
 /* NAVBAR */
 .navbar{
-  position:sticky;
-  top:0;
-  z-index:1000;
-  background:#ffffff;
-  padding:15px 50px;
+  position:fixed;
+  top:18px;
+  left:50%;
+  transform:translateX(-50%);
+  width:90%;
+  max-width:1200px;
+  background:#fff;
+  padding:16px 30px;
+  border-radius:18px;
   display:flex;
   justify-content:space-between;
   align-items:center;
-  box-shadow:0 4px 18px rgba(0,0,0,0.08);
+  box-shadow:0 8px 25px rgba(0,0,0,.08);
+  z-index:1000;
 }
 
 .logo{
-  font-size:24px;
-  font-weight:600;
-  background:linear-gradient(90deg,#ff5a5f,#ff8a00);
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
+  font-size:22px;
+  font-weight:700;
+  color:var(--primary);
 }
 
 .nav-links{
@@ -52,109 +65,159 @@ body{
 
 .nav-links a{
   text-decoration:none;
-  color:#333;
+  color:var(--text);
   font-weight:500;
+  font-size:14px;
+  padding:8px 14px;
+  border-radius:10px;
+  transition:.2s;
 }
 
 .nav-links a:hover{
-  color:#ff5a5f;
+  background:var(--primary);
+  color:#fff;
 }
 
-/* HEADER */
-.header{
-  padding:50px 20px 20px;
-  text-align:center;
+/* TITLE */
+.page-title{
+  padding:120px 70px 20px;
 }
 
-.header h1{
-  font-size:34px;
-  margin-bottom:10px;
+.page-title h2{
+  font-size:24px;
+  font-weight:700;
+  color:var(--primary);
 }
 
-.header p{
-  color:#777;
-  font-size:15px;
+.page-title p{
+  font-size:14px;
+  color:var(--muted);
 }
 
 /* GRID */
 .restaurant-container{
-  padding:40px 60px;
+  padding:20px 70px 90px;
   display:grid;
   grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
   gap:30px;
 }
 
+/* STAGGERED */
+.restaurant-card:nth-child(3n){
+  transform:translateY(25px);
+}
+.restaurant-card:nth-child(4n){
+  transform:translateY(-20px);
+}
+
 /* CARD */
 .restaurant-card{
-  background:rgba(255,255,255,0.9);
-  border-radius:18px;
+  position:relative;
+  background:var(--card);
+  border-radius:22px;
   overflow:hidden;
-  box-shadow:0 10px 30px rgba(0,0,0,0.08);
-  transition:all .35s ease;
-  cursor:pointer;
+  box-shadow:0 10px 30px rgba(0,0,0,.08);
+  transition:.4s ease;
 }
 
 .restaurant-card:hover{
-  transform:translateY(-10px);
-  box-shadow:0 20px 45px rgba(0,0,0,0.15);
+  transform:translateY(-12px) scale(1.02);
+  box-shadow:0 20px 45px rgba(0,0,0,.15);
 }
 
+/* IMAGE */
 .restaurant-card img{
   width:100%;
-  height:170px;
+  height:240px;
   object-fit:cover;
-  transition:transform .4s ease;
 }
 
-.restaurant-card:hover img{
-  transform:scale(1.08);
+/* GRADIENT OVER IMAGE */
+.restaurant-card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.6));
 }
 
+/* RATING */
+.rating{
+  position:absolute;
+  top:14px;
+  right:14px;
+  background:var(--rating);
+  color:#fff;
+  padding:6px 12px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:600;
+  z-index:2;
+}
+
+/* CONTENT */
 .card-content{
-  padding:16px;
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  padding:18px;
+  color:#fff;
+  z-index:2;
 }
 
 .card-content h3{
   font-size:18px;
+  font-weight:600;
   margin-bottom:6px;
 }
 
-.badges{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:10px;
-}
-
-.rating{
-  background:#1c9c5e;
-  color:#fff;
-  padding:4px 8px;
-  border-radius:6px;
-  font-size:13px;
-}
-
 .eta{
-  font-size:13px;
-  color:#555;
+  font-size:12px;
+  opacity:.9;
+  display:block;
+  margin-bottom:6px;
 }
 
 .desc{
-  font-size:14px;
-  color:#666;
-  margin-bottom:8px;
+  font-size:13px;
+  opacity:.85;
+  margin-bottom:4px;
 }
 
 .location{
-  font-size:13px;
-  color:#888;
+  font-size:12px;
+  opacity:.7;
 }
 
+/* HOVER */
+.restaurant-card::before{
+  content:"View Menu";
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,.55);
+  color:#fff;
+  font-size:16px;
+  font-weight:600;
+  opacity:0;
+  transition:.3s;
+  z-index:3;
+}
 
-/* RESPONSIVE */
+.restaurant-card:hover::before{
+  opacity:1;
+}
+
+a{ text-decoration:none; color:inherit; }
+
+/* MOBILE */
 @media(max-width:768px){
-  .navbar{padding:15px 20px}
-  .restaurant-container{padding:25px}
+  .restaurant-container,.page-title{
+    padding-left:25px;
+    padding-right:25px;
+  }
 }
 </style>
 </head>
@@ -164,18 +227,20 @@ body{
 <nav class="navbar">
   <div class="logo">🍔 Foodie</div>
   <ul class="nav-links">
+    <li><a href="home">Home</a></li>
     <li><a href="cart.jsp">Cart</a></li>
     <li><a href="login.jsp">Login</a></li>
     <li><a href="#">Profile</a></li>
   </ul>
 </nav>
 
-<header class="header">
-  <h1>Discover Restaurants Near You</h1>
-  <p>Craving something? We’ve got you covered.</p>
-</header>
+<div class="page-title">
+  <h2>Nearby Restaurants</h2>
+  <p>Curated places you’ll love</p>
+</div>
 
 <section class="restaurant-container">
+
 <%
     List<RestaurantModel> allRest =
         (List<RestaurantModel>) request.getAttribute("allRest");
@@ -183,34 +248,27 @@ body{
     for (RestaurantModel restaurantModel : allRest) {
 %>
 
-
 <a href="menu?restaurantId=<%= restaurantModel.getRestId() %>">
-
 <div class="restaurant-card">
-    <img src="<%= restaurantModel.getImagePath() %>">
 
-    <div class="card-content">
-        <h3><%= restaurantModel.getName() %></h3>
+  <img src="<%= restaurantModel.getImagePath() %>">
+  <span class="rating">⭐ <%= restaurantModel.getRating() %></span>
 
-        <div class="badges">
-            <span class="rating">⭐ <%= restaurantModel.getRating() %></span>
-            <span class="eta"><%= restaurantModel.getDeliveryTime() %></span>
-        </div>
+  <div class="card-content">
+    <h3><%= restaurantModel.getName() %></h3>
+    <span class="eta"><%= restaurantModel.getDeliveryTime() %></span>
+    <p class="desc"><%= restaurantModel.getCuisineType() %></p>
+    <p class="location">📍 <%= restaurantModel.getAddress() %></p>
+  </div>
 
-        <p class="desc"><%= restaurantModel.getCuisineType() %></p>
-        <p class="location">📍 <%= restaurantModel.getAddress() %></p>
-    </div>
 </div>
-
 </a>
-
 
 <%
     }
 %>
+
 </section>
-
-
 
 </body>
 </html>

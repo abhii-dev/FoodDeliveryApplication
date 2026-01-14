@@ -2,152 +2,161 @@
     pageEncoding="UTF-8"%>
 <%@ page import="java.util.List, com.jdbc.model.MenuModel" %>
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Restaurant Menu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+:root{
+  --bg:#f4f5f7;
+  --card:#ffffff;
+  --primary:#dc2626;
+  --text:#111827;
+  --muted:#6b7280;
+  --rating:#16a34a;
+}
+
 *{
   margin:0;
   padding:0;
   box-sizing:border-box;
-  font-family:'Poppins',sans-serif;
+  font-family:'Inter',sans-serif;
 }
 
 body{
-  background:linear-gradient(180deg,#fafafa,#f0f0f0);
-  color:#333;
+  background:var(--bg);
+}
+
+/* TOP ACCENT BAR */
+.top-accent{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:6px;
+  background:var(--primary);
+  z-index:2000;
 }
 
 /* HEADER */
 .header{
-  padding:40px 20px;
-  text-align:center;
+  padding:70px 70px 25px; /* moved up */
 }
 
 .header h1{
-  font-size:32px;
-  margin-bottom:8px;
+  font-size:26px;
+  font-weight:700;
+  color:var(--primary);
 }
 
 .header p{
-  color:#777;
-  font-size:15px;
-  margin-bottom:20px;
+  font-size:14px;
+  color:var(--muted);
+  margin-bottom:18px;
 }
 
-/* BACK BUTTON */
-.back-btn {
-  display: inline-block;
-  text-decoration: none;
-  padding: 10px 18px;
-  background: linear-gradient(90deg, #ff5a5f, #ff8a00);
-  color: #fff;
-  border-radius: 10px;
-  font-weight: 500;
-  transition: opacity 0.3s ease;
-  margin-bottom: 30px;
+.back-btn{
+  display:inline-block;
+  background:var(--primary);
+  color:#fff;
+  padding:8px 16px;
+  border-radius:12px;
+  font-size:13px;
+  text-decoration:none;
 }
 
-.back-btn:hover {
-  opacity: 0.9;
-}
-
-/* MENU GRID */
+/* GRID */
 .menu-container{
-  padding:30px 60px;
+  padding:20px 70px 80px;
   display:grid;
   grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
-  gap:30px;
+  gap:28px;
 }
 
-/* MENU CARD */
+/* PRODUCT TILE CARD */
 .menu-card{
-  background:#fff;
+  background:var(--card);
   border-radius:18px;
   overflow:hidden;
-  box-shadow:0 10px 25px rgba(0,0,0,0.08);
-  transition:all .35s ease;
+  box-shadow:0 8px 25px rgba(0,0,0,.08);
+  transition:.3s ease;
 }
 
 .menu-card:hover{
-  transform:translateY(-8px);
-  box-shadow:0 18px 40px rgba(0,0,0,0.15);
+  transform:translateY(-6px);
+  box-shadow:0 16px 40px rgba(0,0,0,.15);
 }
 
+/* IMAGE */
 .menu-card img{
   width:100%;
   height:180px;
   object-fit:cover;
-  transition:transform .4s ease;
 }
 
-.menu-card:hover img{
-  transform:scale(1.08);
-}
-
+/* CONTENT */
 .menu-content{
-  padding:16px;
+  padding:14px 16px 16px;
 }
 
 .menu-content h3{
-  font-size:18px;
-  margin-bottom:6px;
+  font-size:16px;
+  font-weight:600;
+  margin-bottom:4px;
 }
 
 .menu-desc{
-  font-size:14px;
-  color:#666;
-  margin-bottom:10px;
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:12px;
+  line-height:1.4;
 }
 
-.menu-info{
+/* BOTTOM ROW */
+.menu-footer{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  margin-bottom:12px;
 }
 
 .rating{
-  background:#1c9c5e;
+  background:var(--rating);
   color:#fff;
   padding:4px 8px;
-  border-radius:6px;
-  font-size:13px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:600;
 }
 
 .price{
-  font-weight:600;
-  color:#ff5a5f;
-  font-size:16px;
+  font-size:15px;
+  font-weight:700;
+  color:var(--primary);
 }
 
 /* BUTTON */
 .add-btn{
   width:100%;
-  padding:10px;
+  margin-top:10px;
   border:none;
-  border-radius:10px;
-  background:linear-gradient(90deg,#ff5a5f,#ff8a00);
+  background:var(--primary);
   color:#fff;
-  font-size:14px;
-  font-weight:500;
+  padding:10px;
+  border-radius:10px;
+  font-size:13px;
+  font-weight:600;
   cursor:pointer;
-  transition:opacity .3s ease;
 }
 
-.add-btn:hover{
-  opacity:0.9;
-}
-
-/* RESPONSIVE */
+/* MOBILE */
 @media(max-width:768px){
-  .menu-container{
-    padding:20px;
+  .menu-container,.header{
+    padding-left:25px;
+    padding-right:25px;
   }
 }
 </style>
@@ -155,39 +164,45 @@ body{
 
 <body>
 
+<div class="top-accent"></div>
+
 <header class="header">
   <h1>Our Menu</h1>
-  <p>Choose your favorite dishes</p>
-
-  <!-- Back Button -->
-  <a href="restaurant" class="back-btn">← Back to Restaurants</a>
+  <p>Select your favorite dishes</p>
+  <a href="restaurant" class="back-btn">← Back</a>
 </header>
 
 <section class="menu-container">
 
 <%
-List<MenuModel> allMenuRestaurantId = (List<MenuModel>)request.getAttribute("allMenuRestaurantId");
+List<MenuModel> allMenuRestaurantId =
+    (List<MenuModel>)request.getAttribute("allMenuRestaurantId");
 
 for(MenuModel menu : allMenuRestaurantId) {
 %>
-  <div class="menu-card">
-    <img src="<%=menu.getImagePath() != null && !menu.getImagePath().isEmpty() ? menu.getImagePath() : "https://source.unsplash.com/400x300/?food" %>">
-    <div class="menu-content">
-      <h3><%=menu.getItemName() %></h3>
-      <p class="menu-desc"><%=menu.getDescription() %></p>
-      <div class="menu-info">
-        <span class="rating">⭐ <%=menu.getRating() %></span>
-        <span class="price">₹<%=menu.getPrice() %></span>
-      </div>
-      <form action="cart">
-        <input type="hidden" name="itemId" value="<%=menu.getMenuId() %>">
-        <input type="hidden" name="restaurantId" value="<%=menu.getRestaurantId() %>">
-        <input type="hidden" name="quantity" value="1">
-        <input type="hidden" name="action" value="add">
-        <input type="submit" value="Add to cart" class="add-btn">
-      </form>
+
+<div class="menu-card">
+  <img src="<%=menu.getImagePath() != null && !menu.getImagePath().isEmpty() ? menu.getImagePath() : "https://source.unsplash.com/400x300/?food" %>">
+
+  <div class="menu-content">
+    <h3><%=menu.getItemName() %></h3>
+    <p class="menu-desc"><%=menu.getDescription() %></p>
+
+    <div class="menu-footer">
+      <span class="rating">⭐ <%=menu.getRating() %></span>
+      <span class="price">₹<%=menu.getPrice() %></span>
     </div>
+
+    <form action="cart">
+      <input type="hidden" name="itemId" value="<%=menu.getMenuId() %>">
+      <input type="hidden" name="restaurantId" value="<%=menu.getRestaurantId() %>">
+      <input type="hidden" name="quantity" value="1">
+      <input type="hidden" name="action" value="add">
+      <input type="submit" value="Add to cart" class="add-btn">
+    </form>
   </div>
+</div>
+
 <%
 }
 %>

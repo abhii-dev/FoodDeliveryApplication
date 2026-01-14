@@ -1,186 +1,189 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
-
 <%@ page import="java.util.Collection" %>
 <%@ page import="com.jdbc.model.Cart" %>
 <%@ page import="com.jdbc.model.CartItem" %>
 
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
 <title>Your Cart</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
+:root{
+  --bg:#f4f5f7;
+  --card:#ffffff;
+  --primary:#dc2626;
+  --text:#111827;
+  --muted:#6b7280;
+}
+
 *{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Inter',sans-serif;
 }
 
-body{
-    background:#f4f6f8;
-    color:#333;
+body{ background:var(--bg); }
+
+/* Top bar */
+.top-accent{
+  height:6px;
+  background:var(--primary);
 }
 
-header{
-    background:#ff5a5f;
-    padding:20px;
-    color:#fff;
+/* Page */
+.page{
+  max-width:1200px;
+  margin:auto;
+  padding:40px 70px;
 }
 
-header h1{
-    text-align:center;
+/* Header row */
+.header-row{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:30px;
 }
 
-.container{
-    max-width:1100px;
-    margin:40px auto;
-    padding:0 20px;
+.page h1{
+  font-size:26px;
+  font-weight:700;
+  color:var(--primary);
 }
 
-.cart-layout{
-    display:grid;
-    grid-template-columns:2fr 1fr;
-    gap:30px;
+/* Back icon */
+.back-btn{
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  background:var(--primary);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:18px;
+  text-decoration:none;
 }
 
-.cart-item{
-    background:#fff;
-    border-radius:16px;
-    padding:20px;
-    display:flex;
-    gap:20px;
-    box-shadow:0 8px 20px rgba(0,0,0,0.08);
-    margin-bottom:20px;
+/* Layout */
+.cart-grid{
+  display:grid;
+  grid-template-columns:2.2fr 1fr;
+  gap:40px;
 }
 
-.cart-item img{
-    width:120px;
-    height:120px;
-    object-fit:cover;
-    border-radius:12px;
+/* Cards */
+.cart-card{
+  background:var(--card);
+  border-radius:18px;
+  display:flex;
+  gap:18px;
+  padding:18px;
+  box-shadow:0 10px 30px rgba(0,0,0,.08);
+  transition:.3s;
+}
+.cart-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 18px 50px rgba(0,0,0,.12);
+}
+.cart-card img{
+  width:110px;
+  height:110px;
+  border-radius:14px;
+  object-fit:cover;
 }
 
-.item-details{
-    flex:1;
+/* Info */
+.card-info h3{ font-size:16px; margin-bottom:6px; }
+.card-info p{ font-size:13px; color:var(--muted); margin-bottom:10px; }
+.card-price{ color:var(--primary); font-weight:700; }
+
+/* Controls */
+.card-controls{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:flex-end;
+}
+.qty{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+.qty button{
+  width:32px;
+  height:32px;
+  background:var(--primary);
+  color:white;
+  border:none;
+  border-radius:8px;
+  font-size:18px;
+}
+.remove{
+  background:#ef4444;
+  border:none;
+  color:white;
+  padding:6px 12px;
+  border-radius:10px;
+  font-size:12px;
 }
 
-.item-details h3{
-    font-size:18px;
-    margin-bottom:6px;
-}
-
-.item-details p{
-    font-size:14px;
-    color:#666;
-}
-
-.price{
-    margin-top:8px;
-    font-weight:600;
-    color:#ff5a5f;
-}
-
-.actions{
-    display:flex;
-    flex-direction:column;
-    justify-content:space-between;
-}
-
-.qty-box{
-    display:flex;
-    align-items:center;
-    gap:10px;
-}
-
-.qty-box button{
-    width:30px;
-    height:30px;
-    border:none;
-    background:#ff5a5f;
-    color:#fff;
-    border-radius:6px;
-    cursor:pointer;
-}
-
-.remove-btn{
-    background:#e74c3c;
-    border:none;
-    padding:6px 10px;
-    color:#fff;
-    border-radius:6px;
-    cursor:pointer;
-}
-
+/* Summary */
 .summary{
-    background:#fff;
-    border-radius:16px;
-    padding:20px;
-    box-shadow:0 8px 20px rgba(0,0,0,0.08);
-    height:fit-content;
+  background:var(--card);
+  border-radius:22px;
+  padding:26px;
+  box-shadow:0 10px 30px rgba(0,0,0,.08);
+  position:sticky;
+  top:30px;
 }
-
-.summary h3{
-    margin-bottom:15px;
-}
-
-.summary-row{
-    display:flex;
-    justify-content:space-between;
-    margin-bottom:10px;
-}
-
-.total{
-    font-size:18px;
-    font-weight:700;
-}
-
+.sum-row{ display:flex; justify-content:space-between; margin-bottom:14px; }
+.sum-total{ font-size:20px; font-weight:700; }
 .checkout{
-    display:block;
-    text-align:center;
-    background:#ff5a5f;
-    color:#fff;
-    padding:12px;
-    border-radius:10px;
-    text-decoration:none;
-    margin-top:15px;
+  width:100%;
+  background:var(--primary);
+  color:white;
+  border:none;
+  padding:14px;
+  border-radius:14px;
+  margin-top:20px;
+  font-size:15px;
+  font-weight:600;
 }
 
+/* Empty */
 .empty{
-    text-align:center;
-    padding:60px;
-    background:#fff;
-    border-radius:16px;
+  background:var(--card);
+  padding:80px;
+  text-align:center;
+  border-radius:24px;
+  box-shadow:0 10px 30px rgba(0,0,0,.08);
 }
 
-/* BACK TO MENU BUTTON */
-.back-btn {
-    display: inline-block;
-    text-decoration: none;
-    padding: 10px 18px;
-    background: linear-gradient(90deg, #ff5a5f, #ff8a00);
-    color: #fff;
-    border-radius: 10px;
-    font-weight: 500;
-    transition: opacity 0.3s ease;
-    margin-bottom: 30px;
-}
-
-.back-btn:hover {
-    opacity:0.9;
+/* Mobile */
+@media(max-width:900px){
+  .cart-grid{ grid-template-columns:1fr; }
+  .page{ padding:30px 25px; }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-    <h1>Your Shopping Cart</h1>
-</header>
+<div class="top-accent"></div>
 
-<div class="container">
+<div class="page">
+
+<div class="header-row">
+  <a href="menu?restaurantId=<%= (Integer)session.getAttribute("oldRestaurantId") %>" class="back-btn">←</a>
+  <h1>Your Cart</h1>
+</div>
 
 <%
 Cart cart = (Cart) session.getAttribute("cart");
@@ -190,10 +193,9 @@ if(cart == null || cart.getItems().isEmpty()){
 %>
 
 <div class="empty">
-    <h2>Your cart is empty</h2>
-    <p>Add items from the menu to continue</p>
-    <br>
-    <a href="menu?restaurantId=<%=restaurantId%>" class="checkout">Browse Menu</a>
+  <h2>Your cart is empty</h2>
+  <p>Add items to continue</p>
+  <a href="restaurant" class="checkout" style="text-decoration:none;display:inline-block;">Browse Restaurants</a>
 </div>
 
 <%
@@ -201,83 +203,49 @@ if(cart == null || cart.getItems().isEmpty()){
 Collection<CartItem> items = cart.getItems();
 %>
 
-<!-- BACK TO MENU BUTTON -->
-<a href="menu?restaurantId=<%=restaurantId%>" class="back-btn">← Back to Menu</a>
+<div class="cart-grid">
 
-<div class="cart-layout">
-
-<!-- CART ITEMS -->
 <div>
-
-<%
-for(CartItem item : items){
-%>
-
-<div class="cart-item">
-
-    <img src="<%=item.getImagePath()%>" alt="<%=item.getName()%>">
-
-    <div class="item-details">
-        <h3><%=item.getName()%></h3>
-        <p><%=item.getDescription()%></p>
-        <div class="price">₹<%=item.getPrice()%></div>
+<% for(CartItem item : items){ %>
+  <div class="cart-card">
+    <img src="<%=item.getImagePath()%>">
+    <div class="card-info">
+      <h3><%=item.getName()%></h3>
+      <p><%=item.getDescription()%></p>
+      <div class="card-price">₹<%=item.getPrice()%></div>
     </div>
-
-    <div class="actions">
-
-        <!-- UPDATE FORM -->
-        <form action="cart">
-            <input type="hidden" name="action" value="update">
-            <input type="hidden" name="itemId" value="<%=item.getCartId()%>">
-            <input type="hidden" name="restaurantId" value="<%=restaurantId%>">
-
-            <div class="qty-box">
-                <button name="incdec" value="sub">−</button>
-                <span><%=item.getQuantity()%></span>
-                <button name="incdec" value="addition">+</button>
-            </div>
-        </form>
-
-        <!-- REMOVE -->
-        <form action="cart">
-            <input type="hidden" name="action" value="remove">
-            <input type="hidden" name="itemId" value="<%=item.getCartId()%>">
-            <input type="hidden" name="restaurantId" value="<%=restaurantId%>">
-            <button class="remove-btn">Remove</button>
-        </form>
-
+    <div class="card-controls">
+      <form action="cart">
+        <input type="hidden" name="action" value="update">
+        <input type="hidden" name="itemId" value="<%=item.getCartId()%>">
+        <input type="hidden" name="restaurantId" value="<%=restaurantId%>">
+        <div class="qty">
+          <button name="incdec" value="sub">−</button>
+          <span><%=item.getQuantity()%></span>
+          <button name="incdec" value="addition">+</button>
+        </div>
+      </form>
+      <form action="cart">
+        <input type="hidden" name="action" value="remove">
+        <input type="hidden" name="itemId" value="<%=item.getCartId()%>">
+        <input type="hidden" name="restaurantId" value="<%=restaurantId%>">
+        <button class="remove">Remove</button>
+      </form>
     </div>
-
+  </div>
+<% } %>
 </div>
 
-<%
-}
-%>
-
-</div>
-
-<!-- SUMMARY -->
 <div class="summary">
-    <h3>Order Summary</h3>
-
-    <div class="summary-row">
-        <span>Items</span>
-        <span><%=items.size()%></span>
-    </div>
-
-    <div class="summary-row total">
-        <span>Total</span>
-        <span>₹<%=cart.getTotalPrice()%></span>
-    </div>
-
-    <a href="checkout.jsp" class="checkout">Proceed to Checkout</a>
+  <h3>Order Summary</h3>
+  <div class="sum-row"><span>Items</span><span><%=items.size()%></span></div>
+  <div class="sum-row sum-total"><span>Total</span><span>₹<%=cart.getTotalPrice()%></span></div>
+  <a href="checkout.jsp"><button class="checkout">Proceed to Checkout</button></a>
 </div>
 
 </div>
 
-<%
-}
-%>
+<% } %>
 
 </div>
 

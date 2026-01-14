@@ -36,6 +36,7 @@ public class CheckOutServlet extends HttpServlet{
 		if(user==null) {
 			RequestDispatcher rd = req.getRequestDispatcher("login.jsp");
 			rd.forward(req, resp);
+			return;
 		}
 		
 		if(cart != null && user!=null  && !cart.getItems().isEmpty()) {
